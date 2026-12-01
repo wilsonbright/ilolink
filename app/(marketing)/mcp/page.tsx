@@ -394,6 +394,40 @@ export default function Page() {
         </ul>
       </section>
 
+      {/* Directory back-links. Some MCP lists (punkpeye/awesome-remote-mcp-servers)
+          only accept a server whose own site links to its Glama connector page. */}
+      <section className="mt-14">
+        <h2 className="text-2xl font-extrabold text-ink">Where it&rsquo;s listed</h2>
+        <ul className="mt-4 space-y-2 leading-relaxed text-ink-soft">
+          <li>
+            <a
+              href="https://registry.modelcontextprotocol.io/v0/servers?search=com.ilolink"
+              className="text-accent-strong hover:underline"
+            >
+              Official MCP Registry
+            </a>{" "}
+            as <code>com.ilolink/mcp</code>
+          </li>
+          <li>
+            <a
+              href="https://glama.ai/mcp/connectors/com.ilolink/mcp"
+              className="text-accent-strong hover:underline"
+            >
+              Glama MCP connectors
+            </a>
+          </li>
+          <li>
+            Client configs, the Claude Code plugin and skills on{" "}
+            <a
+              href="https://github.com/wilsonbright/ilolink-mcp"
+              className="text-accent-strong hover:underline"
+            >
+              GitHub
+            </a>
+          </li>
+        </ul>
+      </section>
+
       <Faq items={FAQ} />
 
       <Cta

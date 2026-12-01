@@ -13,7 +13,7 @@ toolsdk-ai/toolsdk-mcp-registry,github,PR,submitted,https://github.com/toolsdk-a
 sylviangth/awesome-remote-mcp-servers,github,PR,submitted,https://github.com/sylviangth/awesome-remote-mcp-servers/pull/515,,2026-12-01
 AIAnytime/Awesome-MCP-Servers,github,PR,submitted,https://github.com/AIAnytime/Awesome-MCP-Servers/pull/824,,2026-12-01
 DhanushNehru/awesome-mcp-servers,github,PR,submitted,https://github.com/DhanushNehru/awesome-mcp-servers/pull/219,,2026-12-01
-casdoor/public-mcp-server-registry,github,PR,submitted,https://github.com/casdoor/public-mcp-server-registry/pull/25,,2026-12-01
+casdoor/public-mcp-server-registry,github,PR,needs_owner,https://github.com/casdoor/public-mcp-server-registry/pull/25,,2026-12-01
 abordage/awesome-mcp,github,PR,submitted,https://github.com/abordage/awesome-mcp/pull/327,,2026-12-01
 YuzeHao2023/Awesome-MCP-Servers,github,PR,submitted,https://github.com/YuzeHao2023/Awesome-MCP-Servers/pull/1105,,2026-12-01
 nanbingxyz/mcpsvr,github,PR,submitted,https://github.com/nanbingxyz/mcpsvr/pull/159,,2026-12-01
@@ -23,8 +23,8 @@ Xwordsman/awesome-mcp,github,PR,submitted,https://github.com/Xwordsman/awesome-m
 Azure/mcp-center,github,issue,submitted,https://github.com/Azure/mcp-center/issues/38,,2026-12-01
 tolkonepiu/best-of-mcp-servers,github,PR,live,https://github.com/tolkonepiu/best-of-mcp-servers/pull/931,merged same day,2026-12-01
 Sagargupta16/awesome-mcp-servers,github,PR,needs_owner,https://github.com/Sagargupta16/awesome-mcp-servers/pull/655,auto-merge only if submitter stars the repo; not starred,2026-12-01
-punkpeye/awesome-remote-mcp-servers,github,PR,todo,,needs Glama connector page for com.ilolink/mcp (404 today); already starred,2026-12-01
-Glama,glama.ai/mcp/servers,auto-import + GitHub sign-in,todo,,glama.json in repo; wait for registry import or claim with GitHub sign-in,2026-12-01
+punkpeye/awesome-remote-mcp-servers,github,PR,submitted,https://github.com/punkpeye/awesome-remote-mcp-servers/pull/6780,back-link on ilolink.com/mcp; already starred,2026-12-01
+Glama,glama.ai/mcp/connectors,auto-import,live,https://glama.ai/mcp/connectors/com.ilolink/mcp,imported from official registry,2026-12-01
 punkpeye/awesome-mcp-servers,github,PR,skipped,,local/runnable servers only,2026-12-01
 MobinX/awesome-mcp-list,github,PR,skipped,,rejects hosted docs-only repos,2026-12-01
-Web forms + email submissions (mcpservers.org etc.),various,form/email,blocked,,need a working contact inbox: ilolink.com has no MX,2026-12-01
+Web forms + email submissions (mcpservers.org etc.),various,form/email,todo,,inbox ready: mcp@go.ilolink.com (Resend inbound; key in Keychain ilolink-resend-full),2026-12-01

@@ -64,3 +64,4 @@ cloudflare-env.d.ts
 # MCP directory listing work: nested public repo + publisher binary
 listing/*
 !listing/directories.csv
+!listing/REQUIREMENTS.md

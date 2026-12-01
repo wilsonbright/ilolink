@@ -5,6 +5,16 @@ date, what was asked, what was done, files touched.
 
 ---
 
+## 2026-12-01 — Listings inbox + PR requirements sweep
+
+- **Asked:** use the Sortance Resend key to set up a listings inbox on a subdomain; read the GitHub notification mail, capture every directory requirement (CLA, stars) and re-check.
+- **Inbox:** `go.ilolink.com` added in Resend (send + receive), 6 DNS records via Cloudflare API, verified. `mcp@go.ilolink.com` round-trip tested (sent and read back). Key copied from Sortance `.dev.vars` into Keychain `ilolink-resend-full` (not written to any file here). `abuse@ilolink.com` still has no MX; separate fix.
+- **Sweep:** 45 open PRs/issues across ilolink/Clema/Sortance, all comments, reviews, line comments, checks, labels. Full findings: `listing/REQUIREMENTS.md`. Gmail only had 5 GitHub mails: notifications go to wilson@blocksurvey.io.
+- **Fixed:** abordage (63-byte description limit), mcpm.sh ilolink (added mcp-remote OAuth install + connector-token header install after Qodo review), mcpm.sh Clema (branch update fixed lint), AIAnytime (re-ran reviewer after Gemini 503).
+- **New:** Glama imported `com.ilolink/mcp`; added a "Where it's listed" section on `/mcp` linking Glama + registry + GitHub (punkpeye requires a site back-link); opened punkpeye/awesome-remote-mcp-servers #6780. Deployed app `32a4b3f4`, checked live + screenshot.
+- **Owner-only:** sign casdoor CLA (covers ilolink #25 + Clema #22); star Sagargupta16 (ilolink #655 + Clema #536).
+- **Files:** `app/(marketing)/mcp/page.tsx`, `listing/REQUIREMENTS.md`, `listing/directories.csv`, `.gitignore`, `WORKLOG.md`.
+
 ## 2026-12-01 — MCP directory listings (first pass)
 
 - **Asked:** submit ilolink to all MCP directories from the global list (mcp-directory-listing skill), mirroring the Sortance/Clema submissions on the GitHub profile; make any changes required.
