@@ -77,7 +77,7 @@ const CLIENTS: {
       },
       {
         name: "Or install the plugin",
-        text: "Run /plugin marketplace add https://github.com/wilsonbright/ilolink, then /plugin install ilolink@ilolink. The plugin wires the same connector and adds two skills.",
+        text: "Run /plugin marketplace add wilsonbright/ilolink-mcp, then /plugin install ilolink@ilolink. The plugin wires the same connector and adds three skills.",
       },
       {
         name: "Authorise once",

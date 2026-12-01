@@ -31,6 +31,7 @@
     "test",
     "vitest.config.ts",
     "content-worker",
-    "mcp-worker"
+    "mcp-worker",
+    "listing"
   ]
 }

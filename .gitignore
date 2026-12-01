@@ -60,3 +60,7 @@ cloudflare-env.d.ts
 # .deploy-tmp are the same shape and are covered by the same reasoning.)
 .worktrees/
 .deploy-tmp/
+
+# MCP directory listing work: nested public repo + publisher binary
+listing/*
+!listing/directories.csv

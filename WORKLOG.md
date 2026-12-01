@@ -5,6 +5,18 @@ date, what was asked, what was done, files touched.
 
 ---
 
+## 2026-12-01 — MCP directory listings (first pass)
+
+- **Asked:** submit ilolink to all MCP directories from the global list (mcp-directory-listing skill), mirroring the Sortance/Clema submissions on the GitHub profile; make any changes required.
+- **Official MCP Registry:** `com.ilolink/mcp` 1.0.0 **live** (DNS auth: Ed25519 TXT on apex `ilolink.com`; private key in Keychain `ilolink-mcp-registry-key`). Bump `server.json` version + republish on any endpoint/tool change.
+- **Public listing repo:** `github.com/wilsonbright/ilolink-mcp` — README (23 tools with read/write column), `server.json`, `glama.json`, client configs, Claude Code plugin + marketplace (validated with `claude plugin validate`), Gemini extension, the three skills, MIT. Built in `listing/ilolink-mcp/` (git-ignored nested repo).
+- **App changes, deployed (app version `90f84afe`):** new `/.well-known/mcp.json` discovery card; `/mcp` docs page now says `/plugin marketplace add wilsonbright/ilolink-mcp` and "three skills" (was "two"). Verified live with curl.
+- **Submissions:** 19 PRs + 1 issue (Azure mcp-center), tracked in `listing/directories.csv`. best-of-mcp-servers merged same day. Sagargupta16 needs the account to star the repo; punkpeye remote list waits on Glama importing the server.
+- **Blocked:** web forms / email directories need a contact inbox and **ilolink.com has no MX record**, so `abuse@ilolink.com` (advertised on 12 pages) bounces. CF deploy token lacks account-level Email Routing permission.
+- **Tooling fixes on the way:** `node_modules/@cloudflare/workerd-darwin-arm64/bin` was missing (Filen sync) so wrangler crashed; `npm ci` fixed it. OpenNext now refuses Next 15.5.20 as out of support; deployed with `--dangerouslyUseUnsupportedNextVersion` (same Next as prod already ran). Next upgrade is owed.
+- **Gotchas learned:** several lists use CRLF; Python text-mode rewrite churned 1,100 lines in casdoor (fixed by byte-level insert, force-pushed). Fork names collide (`awesome-mcp-servers-N`); resolve the fork by `parent`, not by name.
+- **Files:** `app/.well-known/mcp.json/route.ts` (new), `app/(marketing)/mcp/page.tsx`, `.gitignore`, `listing/directories.csv`, `WORKLOG.md`.
+
 ## 2026-08-19 — Post-signup first-run screen (/welcome) — PLG activation
 
 - **Asked:** a user reported that after sign-up they landed "on a teamspace or something" and were clueless about a first action; make the flow focused on PLG/conversion.
