@@ -8,7 +8,7 @@ reviews, line comments and failing checks. Re-run the sweep: see "Re-check" belo
 | Venue | Requirement | Affects | How |
 |---|---|---|---|
 | casdoor/public-mcp-server-registry | **Sign the CLA** (CLA assistant). Legal agreement, GitHub OAuth sign-in. | ilolink #25, Clema #22 | https://cla-assistant.io/casdoor/public-mcp-server-registry?pullRequest=25 (one signature covers both PRs) |
-| Sagargupta16/awesome-mcp-servers | **Star the repo**; PRs carry `missing-star` and only auto-merge once starred. | ilolink #655, Clema #536 | `gh api -X PUT /user/starred/Sagargupta16/awesome-mcp-servers` |
+| TensorBlock/awesome-mcp-servers | Maintainer asks merged submitters to star (a request, not a gate). | Sortance #6791, Clema #6899 merged; ilolink #7585 open | `gh api -X PUT /user/starred/TensorBlock/awesome-mcp-servers` (optional) |
 
 ## Fixed in this pass
 
@@ -19,6 +19,15 @@ reviews, line comments and failing checks. Re-run the sweep: see "Re-check" belo
 | pathintegral-institute/mcpm.sh #580 (Clema) | lint/test red: old CI ran Python 3.14; repo since pinned 3.11. | Updated branch from main; lint now passes. Same OAuth-only gap as ilolink, not yet fixed (Clema has no PAT path to offer). |
 | AIAnytime/Awesome-MCP-Servers #824 | `review` check failed: their Gemini reviewer got a 503. | Empty commit to re-run. Not our bug. |
 | punkpeye/awesome-remote-mcp-servers | Needs a Glama connector **and a page on our site linking to it**, plus a star (already starred). | Glama imported `com.ilolink/mcp`; added "Where it's listed" (Glama + registry links) to ilolink.com/mcp; PR #6780. |
+
+## Re-check 2026-12-01 (evening)
+
+- Sagargupta16 starred by owner: ilolink #655 and Clema #536 both auto-merged.
+- mcpm.sh #609 (ilolink) and #580 (Clema): all checks green after fixes. AIAnytime #824: green after re-run.
+- punkpeye #6780: labels `endpoint-ok`, `has-connector`; the back-link notice is posted on every new-server PR, already satisfied (ilolink.com/mcp links Glama, URL in PR body). Manual maintainer merge.
+- casdoor #22/#25: `license/cla` still pending: CLA not signed yet.
+- tolkonepiu #846 (Sortance): now also has a merge conflict; still below the minimum project score, so not worth rebasing.
+- MobinX #1496 (Sortance): closed because the maintainer added it directly (commit 4759d6f), so it is live.
 
 ## Not ours to fix / informational
 
