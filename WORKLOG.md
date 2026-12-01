@@ -5,6 +5,15 @@ date, what was asked, what was done, files touched.
 
 ---
 
+## 2026-12-01 — Web-form and email MCP directories
+
+- **Asked:** submit ilolink to every web-form and email directory, now that the listings inbox exists.
+- **Submitted, each with proof (HTTP status / success text / Resend delivery):** web forms: mcpservers.org (free plan), mcp.directory, MCP Collection, checkmcp.dev (free plan), MCP Server Spot, AgenticSkills, MCP Hunter, API Tracker (email-verified, ref c17535b35e2c65a02599d854), mcpserverhub.net, mcpserver.cc, AutropicAI. AllMCPs through its own MCP server (`submit_mcp_server`), confirmation link clicked. Emails from `mcp@go.ilolink.com`: GitHub MCP Registry (auto-reply received), Langdock (logo attached), MCP Server Finder, Launch MCP, PickAPlugin — delivered; Few Servers still `sent` (no bounce).
+- **Down on their side:** MCP Pub (502), MCP Archive (503), bestmcp.dev (405), mcpserver.dev (500), Claude Code Agents (deployment paused). Same failures as Nov 24-25 for three of them.
+- **Owner only:** 17 sign-in/captcha venues + Claude Connectors Directory; paste sheet in `listing/HANDOFF.md`. Paid-only venues recorded, not paid.
+- **Gotchas:** python.org Python has no CA bundle (`SSL_CERT_FILE=/etc/ssl/cert.pem`), and some MCP endpoints 403 Python's user agent; curl works. API Tracker's verify link expires in 15 min, so poll the inbox right after submitting.
+- **Files:** `listing/directories.csv`, `listing/HANDOFF.md`, `.gitignore`, `WORKLOG.md`.
+
 ## 2026-12-01 — Listings inbox + PR requirements sweep
 
 - **Asked:** use the Sortance Resend key to set up a listings inbox on a subdomain; read the GitHub notification mail, capture every directory requirement (CLA, stars) and re-check.

@@ -65,3 +65,4 @@ cloudflare-env.d.ts
 listing/*
 !listing/directories.csv
 !listing/REQUIREMENTS.md
+!listing/HANDOFF.md

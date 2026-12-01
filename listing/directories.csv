@@ -27,4 +27,52 @@ punkpeye/awesome-remote-mcp-servers,github,PR,submitted,https://github.com/punkp
 Glama,glama.ai/mcp/connectors,auto-import,live,https://glama.ai/mcp/connectors/com.ilolink/mcp,imported from official registry,2026-12-01
 punkpeye/awesome-mcp-servers,github,PR,skipped,,local/runnable servers only,2026-12-01
 MobinX/awesome-mcp-list,github,PR,skipped,,rejects hosted docs-only repos,2026-12-01
-Web forms + email submissions (mcpservers.org etc.),various,form/email,todo,,inbox ready: mcp@go.ilolink.com (Resend inbound; key in Keychain ilolink-resend-full),2026-12-01
+mcpservers.org,https://mcpservers.org/submit,web form (free),submitted,,"""submitted successfully""; also feeds wong2/awesome-mcp-servers",2026-12-01
+AllMCPs,https://allmcps.com/api/mcp,MCP tool submit_mcp_server,submitted,https://allmcps.com/mcp/ilolink,pending review; email confirmed status=ok,2026-12-01
+mcp.directory,https://mcp.directory/submit,web form,submitted,,POST /api/submit-server 200,2026-12-01
+MCP Collection,https://mcpcollection.com/submit,web form,submitted,,Submitted! reviewed by hand,2026-12-01
+checkmcp.dev,https://checkmcp.dev/submit,web form (free),submitted,,?submitted=1; ~7 day audit,2026-12-01
+MCP Server Spot,https://mcpserverspot.com/submit,web form,submitted,,Submitted Successfully; added to directory,2026-12-01
+AgenticSkills,https://agenticskills.io/submit?type=mcp,web form,submitted,,POST /api/submissions 200,2026-12-01
+MCP Hunter,https://mcphunter.com/submit,web form,submitted,,201; listed within 24h if approved,2026-12-01
+API Tracker,https://apitracker.io/submit,web form + email verify,submitted,,Reference c17535b35e2c65a02599d854,2026-12-01
+mcpserverhub.net,https://mcpserverhub.net/submit,web form,submitted,,POST /api/submit 200,2026-12-01
+mcpserver.cc,https://mcpserver.cc/submit,web form,submitted,,Submission received,2026-12-01
+AutropicAI,https://www.tryautropic.com/submit,web form,submitted,,201 Submitted!,2026-12-01
+GitHub MCP Registry,partnerships@github.com,email,submitted,,delivered; auto-reply [Request received],2026-12-01
+Langdock,support@langdock.com,email + logo,submitted,,delivered,2026-12-01
+MCP Server Finder,info@mcpserverfinder.com,email,submitted,,delivered,2026-12-01
+Launch MCP,support@launchmcp.co,email,submitted,,delivered,2026-12-01
+PickAPlugin,hello@pickaplugin.com,email,submitted,,delivered (free queue; $19 fast track not used),2026-12-01
+Few Servers,hello@fewservers.com,email,submitted,,"Resend last_event=sent, no delivered/bounce yet (forwardemail MX); recheck",2026-12-01
+MCP Pub,https://mcp.pub/submit/,web form,retry,,502 Bad gateway all evening,2026-12-01
+MCP Archive,https://mcp-archive.com/submit,web form,retry,,POST /api/submit 503 (also 2026-11-25),2026-12-01
+bestmcp.dev,https://bestmcp.dev/submit/,web form,broken,,POST /api/submit 405 (also 2026-11-24),2026-12-01
+mcpserver.dev,https://mcpserver.dev,web form,broken,,POST /api/submit-server 500 (also 2026-11-25),2026-12-01
+Claude Code Agents,https://claudecodeagents.com/mcp/submit,API,broken,,Vercel DEPLOYMENT_PAUSED,2026-12-01
+cursor.directory,https://cursor.directory/plugins/new,needs owner,needs_owner,,GitHub/Google sign-in,2026-12-01
+LobeHub,https://lobehub.com/mcp,needs owner,needs_owner,,sign-in,2026-12-01
+MCP Store,https://mcpstore.co/submit,needs owner,needs_owner,,GitHub/Google sign-in,2026-12-01
+MCPServers.com,https://mcpservers.com,needs owner,needs_owner,,Google sign-in,2026-12-01
+mcpserverhub.com,https://tally.so/r/31bzJ1,needs owner,needs_owner,,captcha,2026-12-01
+BusinessMCP,https://businessmcp.com/mcp-servers/submit,needs owner,needs_owner,,Turnstile,2026-12-01
+AIBase MCP,https://mcp.aibase.com/submit,needs owner,needs_owner,,account + slider captcha,2026-12-01
+ClaudePluginHub,https://claudepluginhub.com/submit,needs owner,needs_owner,,Cloudflare challenge,2026-12-01
+DevHunt,https://devhunt.org,needs owner,needs_owner,,GitHub/Google sign-in,2026-12-01
+Claude Rules,https://clauderules.net/submit/mcp,needs owner,needs_owner,,sign-in (free tier),2026-12-01
+mcp-marketplace.io,https://mcp-marketplace.io/submit,needs owner,needs_owner,,sign-in,2026-12-01
+AgenticMarket,https://agenticmarket.dev/dashboard/submit,needs owner,needs_owner,,sign-in (free),2026-12-01
+Conduid,https://conduid.com/submit,needs owner,needs_owner,,sign-in,2026-12-01
+MCPBundles,https://www.mcpbundles.com/mcp-analysis?intent=publish,needs owner,needs_owner,,sign-in,2026-12-01
+mcptest.io,https://mcptest.io/submit,needs owner,needs_owner,,sign-in,2026-12-01
+MCPHub,https://www.mcphub.app/registry/submit,needs owner,needs_owner,,sign-in,2026-12-01
+MCP World,https://www.mcpworld.com/submit,needs owner,needs_owner,,sign-in,2026-12-01
+Claude Connectors Directory,https://claude.ai/directory/manage,needs owner,needs_owner,,needs Claude Team/Enterprise org,2026-12-01
+mcp.so,,paid only,skipped,,paid only $39,2026-12-01
+MCP Market,,paid only,skipped,,paid only $29,2026-12-01
+Stork.AI,,paid only,skipped,,paid only $49,2026-12-01
+AI Agent Store,,paid only,skipped,,paid only $49.99,2026-12-01
+AIMCP,,paid only,skipped,,paid only $9.90,2026-12-01
+MCPfinder,,paid only,skipped,,paid only $10,2026-12-01
+Claude Market,,paid only,skipped,,paid only $29,2026-12-01
+AI Agents List,,paid only,skipped,,paid only $29,2026-12-01
