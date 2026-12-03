@@ -67,7 +67,7 @@ MCPBundles,https://www.mcpbundles.com/mcp-analysis?intent=publish,needs owner,ne
 mcptest.io,https://mcptest.io/submit,needs owner,needs_owner,,sign-in,2026-12-01
 MCPHub,https://www.mcphub.app/registry/submit,needs owner,needs_owner,,sign-in,2026-12-01
 MCP World,https://www.mcpworld.com/submit,needs owner,needs_owner,,sign-in,2026-12-01
-Claude Connectors Directory,https://claude.ai/directory/manage,needs owner,needs_owner,,needs Claude Team/Enterprise org,2026-12-01
+Claude Connectors Directory,https://claude.ai/directory/manage,needs owner,needs_owner,,any paid Claude plan can submit (checked 2026-12-03); auto-lists as Community; see DISCOVERY.md,2026-12-03
 mcp.so,,paid only,skipped,,paid only $39,2026-12-01
 MCP Market,,paid only,skipped,,paid only $29,2026-12-01
 Stork.AI,,paid only,skipped,,paid only $49,2026-12-01

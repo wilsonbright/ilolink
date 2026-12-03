@@ -66,3 +66,4 @@ listing/*
 !listing/directories.csv
 !listing/REQUIREMENTS.md
 !listing/HANDOFF.md
+!listing/DISCOVERY.md

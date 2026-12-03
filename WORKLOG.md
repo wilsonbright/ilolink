@@ -5,6 +5,20 @@ date, what was asked, what was done, files touched.
 
 ---
 
+## 2026-12-03 — Agent discovery audit for the ilolink MCP; listing skill updated
+
+- Asked: analyse how to make the ilolink MCP discoverable by agents across platforms, find
+  gaps in the listing skill, update the skill so the findings are reusable by every project.
+- Probed ilolink.com and mcp.ilolink.com, ran Cloudflare's isitagentready scan (level 2 of 5),
+  read the Claude, OpenAI, Cursor, Gemini and MCP server-card (SEP-2127) docs.
+- Main findings: Claude Connectors Directory is now open to any paid plan; server instructions
+  conflict with Claude review criteria; no llms.txt / AI catalog / server card; tools/list is
+  OAuth-gated; repo lacks the portable plugin.json. Full table in listing/DISCOVERY.md.
+- Global skill (outside the project, at the user's explicit request):
+  ~/.claude/skills/mcp-directory-listing — new references/agent-discovery.md, new
+  scripts/discovery-audit.sh, SKILL.md step 0 and triggers, directories.md and CSV corrections.
+- No product code changed. Files: listing/DISCOVERY.md, listing/directories.csv, .gitignore, WORKLOG.md.
+
 ## 2026-12-03 — GitHub notifications sweep: fix rejected directory PRs (ilolink, Clema, Sortance)
 
 - Asked: go through all GitHub notifications, fix anything rejected, across projects.
