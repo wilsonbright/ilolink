@@ -5,6 +5,16 @@ date, what was asked, what was done, files touched.
 
 ---
 
+## 2026-12-03 — Seeded Sortance and Clema into skills.sh, SkillMD.ai and llmstxt.site
+
+- Asked: do the no-code listings for Clema and Sortance from here, and give a prompt for each project.
+- skills.sh: skills.sh/wilsonbright/sortance-mcp and /clema-mcp live (one install each from a scratch folder).
+- SkillMD.ai: `sortance` and `clema` published from their own accounts (mcp@go.sortance.com,
+  mcp@go.clema.ai); public at skillmd.ai/skills/<name>/. Logged out between accounts.
+- llmstxt.site: both submitted (POST 200, thank-you page).
+- Audit script fix: follows the 401's resource_metadata pointer (Clema's auth server is on oauth.clema.ai).
+- No files in the Sortance or Clema projects were touched; their own sessions do the rest.
+
 ## 2026-12-03 — GTM for agents: skills and plugin ecosystem sweep, launch drafts, skill update
 
 - Asked (via /plan, approved): a GTM for launching ilolink to agents, every listing place, update the skill, deeply.
