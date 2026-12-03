@@ -34,3 +34,10 @@ Raw output: `listing/research/audit-ilolink.txt` (git-ignored). Cloudflare isita
 2. One code change for gaps 5, 7, 8 on the site and worker; one repo change for gap 6.
 3. Owner submits Claude (gap 1), then OpenAI (gap 3) with the prepared sheets.
 4. Re-run the audit and the isitagentready scan; update `directories.csv`.
+
+## Status 2026-12-03 (after commit 5083e7b, deployed)
+
+- Done and verified live: gaps 2 (instructions reworded), 4 (anonymous initialize/tools/list; tool calls still 401), 5 (llms.txt, llms-full.txt, /mcp.md, Accept: text/markdown, Link headers, AI catalog, server card, api-catalog, agent-skills index, security.txt), 6 (plugin.json, mcp.json, .codex-plugin, AGENTS.md, release v1.0.1), 7 (Cursor and VS Code install buttons, npx skills command), 8 (/mcp covers Cursor, VS Code, Codex, Gemini CLI; SoftwareApplication JSON-LD).
+- isitagentready: level 2 → level 4 ("Agent-Integrated"). Audit script: 2 misses left (GitHub MCP Registry, curated; `.cursor-plugin/plugin.json`, optional because Cursor reads the root plugin.json).
+- Held back: `skills/ilolink-contribute` and `skills/ilolink-skill-registry` still say "contribute without being asked", so only `ilolink-publish` is in /.well-known/agent-skills. Decide whether to reword them (they also ship in the Claude Code plugin).
+- Still owner-only: gap 1 (Claude directory), gap 3 (ChatGPT/Codex directory), gap 10 (Cursor marketplace).

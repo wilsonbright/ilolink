@@ -5,6 +5,24 @@ date, what was asked, what was done, files touched.
 
 ---
 
+## 2026-12-03 — Agent discovery build: anonymous tool list, server card, llms.txt, install links
+
+- Asked: reword server instructions, show the tool list without sign-in, build gaps 5–8.
+- MCP worker: anonymous initialize/ping/tools/list from a stateless server built from the real
+  tool registrations; tool calls still 401; session upgrade after mid-session sign-in;
+  securitySchemes oauth2 per tool; /mcp/server-card (SEP-2127). Instructions and tool
+  descriptions no longer order unprompted actions.
+- Site: llms.txt, llms-full.txt, /mcp.md, Accept: text/markdown negotiation, Link headers,
+  /.well-known/{ai-catalog.json, api-catalog, agent-skills, security.txt}, /mcp now covers
+  Cursor, VS Code, Codex, Gemini CLI with install buttons and the npx skills command.
+- Public repo: plugin.json, mcp.json, .codex-plugin/plugin.json, AGENTS.md, release v1.0.1.
+- Verified: 482 tests, both typechecks, SDK client end to end on wrangler dev, live curl checks,
+  screenshots of /mcp; isitagentready level 2 → 4. Deployed worker b1ef538f, site fef6681b.
+- Files: mcp-worker/src/{agent,index,discovery,discovery-gate}.ts, lib/mcp/{server-card,clients,llms,
+  agent-skills.generated}.ts, app/(marketing)/mcp/page.tsx, app/llms*.txt, app/mcp.md,
+  app/.well-known/*, next.config.ts, scripts/gen-agent-skills.mjs, test/agent-discovery.test.ts.
+  Global skill notes updated (agent-discovery.md, discovery-audit.sh).
+
 ## 2026-12-03 — Agent discovery audit for the ilolink MCP; listing skill updated
 
 - Asked: analyse how to make the ilolink MCP discoverable by agents across platforms, find
