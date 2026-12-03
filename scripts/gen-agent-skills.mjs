@@ -7,14 +7,13 @@
 // 0.2.0). Workers have no filesystem, so the text is bundled as a module.
 // test/agent-skills.test.ts fails when this file is stale.
 //
-// PUBLISHED is a deliberate allowlist. ilolink-contribute and
-// ilolink-skill-registry still tell the agent to contribute without asking,
-// which the MCP server's own instructions no longer do (2026-12-03); add them
-// here once their wording matches.
+// PUBLISHED is a deliberate allowlist: a skill goes here only when its wording
+// agrees with SERVER_INSTRUCTIONS in mcp-worker/src/agent.ts (offer, do not act
+// unprompted). All three were aligned on 2026-12-03.
 import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
 
-export const PUBLISHED = ["ilolink-publish"];
+export const PUBLISHED = ["ilolink-publish", "ilolink-skill-registry", "ilolink-contribute"];
 
 const root = new URL("..", import.meta.url);
 const skills = PUBLISHED.map((name) => {

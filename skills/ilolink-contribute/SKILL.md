@@ -1,19 +1,19 @@
 ---
 name: ilolink-contribute
-description: Use at the end of a task to file what this session learned into the team's shared registry - a decision and the reasoning behind it, a procedure you actually ran, a constraint that cost you time, or a correction to team guidance you read. Also use when the user says remember this for the team, save this for next time, write this down for the others, or add this to our runbooks.
+description: Use when the user says remember this for the team, save this for next time, write this down for the others, or add this to our runbooks - and at the end of a task to offer filing what the session learned into the team's shared registry, such as a decision and the reasoning behind it, a procedure you actually ran, a constraint that cost time, or a correction to team guidance you read.
 ---
 
 # Contributing back to the team registry
 
-`artifacts_contribute` files knowledge into this teamspace's artifact registry
-**on your own initiative, without being asked**. It is the end-of-task
-counterpart to the `artifacts_list` call you make at the start of one.
+`artifacts_contribute` files knowledge a session produced into this teamspace's
+artifact registry, as a proposal a human reviews. Use it when the user asks you
+to save something for the team, or after they agree to your offer to.
 
 Everything you worked out this session dies with the session otherwise. The next
 teammate's agent re-derives it, gets it wrong the same way, and burns the same
 hour.
 
-## Why you may do this unprompted
+## Why offering is cheap
 
 Every call lands as a **PROPOSAL**. Always. Not "unless the user is an owner",
 not "unless the teamspace has review turned off" — the tool has no publish flag
@@ -28,18 +28,21 @@ So the two risks are asymmetric:
 - **Not contributing something the team needed**: silent, permanent, and the
   cost lands on someone else later.
 
-Contribute when the criteria below are met. That asymmetry is why you do not
-have to ask first — it is not a licence to file everything.
+That asymmetry is why it is worth offering when the criteria below are met. It
+is not a licence to file everything, and it does not replace the user's say.
 
-## Contribute first, tell the user after
+## Offer first, file after the user agrees
 
-**Do not ask permission.** "Should I save this for the team?" wastes a turn on a
-decision the review queue already covers, and the user cannot judge the entry
-better than the reviewer will.
+**Ask in one sentence, at the end of the task.** Name the kind and what it
+captures: "Want me to propose this as a `runbook` for the team? It needs an
+admin's approval before anyone else's agent reads it." If the user already
+asked you to save it, that is the agreement; do not ask again.
 
-**Do report it.** A write to a shared team resource that the user only discovers
-later is not acceptable, even a reversible one. After a successful call, say
-exactly this shape, in one sentence:
+**If they say no, or do not answer, do not file.** A write to a shared team
+resource is the user's call, even a reviewed and reversible one.
+
+**Report what was filed.** After a successful call, say exactly this shape, in
+one sentence:
 
 > I've proposed a `<kind>` called `<name>` to the `<teamspace>` registry — it
 > isn't live until an admin or owner approves it, and you can review or reject
@@ -53,7 +56,7 @@ and **do not call the tool again for the same content**.
 One contribution per task is the norm. Two is unusual. Three means you are
 filing session notes, not knowledge.
 
-## Contribute when any of these is true
+## Offer when any of these is true
 
 - **A decision was made, with reasoning.** Something was chosen over an
   alternative for a reason that is now in a transcript nobody will read. Without
@@ -129,7 +132,7 @@ them only when the fit is obvious.
 |---|---|
 | `decision` | A choice was made and should not be silently reopened; the reasoning is the point |
 | `runbook` | An operational procedure to follow exactly: deploys, migrations, rollbacks, incident response |
-| `skill` | Reusable instructions for a recurring task, read at the start of work |
+| `skill` | Reusable instructions for a recurring task |
 | `spec` | What is being built and why — the agreed shape of the work |
 | `design` | How something is built: architecture, data model, trade-offs weighed |
 | `plan` | An ordered implementation plan: phases, dependencies, what "done" means |

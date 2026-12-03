@@ -1,6 +1,6 @@
 ---
 name: ilolink-skill-registry
-description: Use at the start of any non-trivial task to check whether this team already has written guidance for it - skills, decisions, runbooks, specs, plans and more - and when the user says save this as a skill, remember this for next time, what does my team have written down, push our skills to the team, or asks to update shared instructions.
+description: Use when the user asks what their team has written down, whether there is a runbook, spec or skill for something, or says save this as a skill, remember this for next time, push our skills to the team, or update shared instructions - and when a task in a team repo may already be covered by the team's written guidance (skills, decisions, runbooks, specs, plans).
 ---
 
 # The team artifact registry
@@ -30,11 +30,12 @@ still do exactly what they did — they are the `kind='skill'` slice of this sam
 registry. Prefer the `artifacts_*` tools; the other nine kinds are invisible
 through the `skills_*` ones.
 
-## Read before you work
+## Check what the team already has
 
-At the start of a non-trivial task, call `artifacts_list`. It is cheap and
-returns names, kinds and descriptions — no bodies. If a description matches what
-you are about to do, `artifacts_get` it (by `kind` and `name`) before starting.
+When the user's task may already be covered by team guidance, `artifacts_list`
+shows what this teamspace holds. It is cheap and returns names, kinds and
+descriptions — no bodies. If a description matches the task, `artifacts_get` it
+(by `kind` and `name`) and tell the user which artifact you are using.
 
 This matters most in a repo you have not seen before: the team's conventions may
 exist in the registry rather than in the code.
@@ -100,13 +101,13 @@ reviews member writes, `artifacts_put` and `artifacts_push` return
 until an admin or owner approves it. Read the response and say so plainly rather
 than reporting a successful save.
 
-## Contributing unprompted
+## Contributing what a session learned
 
-`artifacts_contribute` is a different door, for filing what a session taught you
-**without being asked** — at the end of a task, not on request. It always files
-a proposal a human approves, which is what makes it safe to use unprompted. See
-the `ilolink-contribute` skill for when it is and is not appropriate; do not
-use it as a general-purpose write path.
+`artifacts_contribute` is a different door, for filing what a session taught
+you. Offer it at the end of a task and file only after the user agrees. It
+always files a proposal a human approves, never a live change. See the
+`ilolink-contribute` skill for when it is and is not appropriate; do not use it
+as a general-purpose write path.
 
 ## Housekeeping
 
