@@ -5,6 +5,19 @@ date, what was asked, what was done, files touched.
 
 ---
 
+## 2026-12-03 — GitHub notifications sweep: fix rejected directory PRs (ilolink, Clema, Sortance)
+
+- Asked: go through all GitHub notifications, fix anything rejected, across projects.
+- Swept every PR by wilsonbright (36 unmerged + merged). Nothing was closed as rejected
+  (MobinX #1496 closed because the maintainer committed the Sortance entry directly).
+- tolkonepiu/best-of-mcp-servers #846 (Sortance): merge conflict + failing check. Re-applied
+  on current main; check now demands name == github_id and no homepage. Fixed; checks green, CLEAN.
+- mcpm.sh #609: replied to CodeRabbit's blank-token note; Qodo findings already fixed by the npm entry.
+- casdoor #22/#25: Vercel failure is repo-side (every fork PR fails); CLA still needs the owner.
+- Inbox: checkmcp.dev cannot audit OAuth-only servers (Clema, Sortance; ilolink next); Langdock
+  needs a customer request + test permission. Both marked needs_owner.
+- Files: listing/REQUIREMENTS.md, listing/directories.csv, WORKLOG.md.
+
 ## 2026-12-01 — Web-form and email MCP directories
 
 - **Asked:** submit ilolink to every web-form and email directory, now that the listings inbox exists.

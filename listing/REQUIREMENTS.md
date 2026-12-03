@@ -26,7 +26,7 @@ reviews, line comments and failing checks. Re-run the sweep: see "Re-check" belo
 - mcpm.sh #609 (ilolink) and #580 (Clema): all checks green after fixes. AIAnytime #824: green after re-run.
 - punkpeye #6780: labels `endpoint-ok`, `has-connector`; the back-link notice is posted on every new-server PR, already satisfied (ilolink.com/mcp links Glama, URL in PR body). Manual maintainer merge.
 - casdoor #22/#25: `license/cla` still pending: CLA not signed yet.
-- tolkonepiu #846 (Sortance): now also has a merge conflict; still below the minimum project score, so not worth rebasing.
+- tolkonepiu #846 (Sortance): fixed 2026-12-03. Score minimum is gone; the check now requires `name` == `github_id`, no `homepage` field, no URLs in description. Re-applied on current main; checks green, CLEAN.
 - MobinX #1496 (Sortance): closed because the maintainer added it directly (commit 4759d6f), so it is live.
 
 ## Not ours to fix / informational
@@ -40,7 +40,11 @@ reviews, line comments and failing checks. Re-run the sweep: see "Re-check" belo
 - CLA gate: casdoor. Star gates: Sagargupta16, punkpeye remote, toolsdk.
 - Length gate: abordage (description ≤ 63 bytes for `owner/repo` names this long).
 - Back-link gate: punkpeye remote (site page must link the Glama connector; put the URL in the PR body).
-- AI reviewers (Qodo, CodeRabbit, Copilot) comment on mcpm.sh; answer real findings.
+- AI reviewers (Qodo, CodeRabbit, Copilot) comment on mcpm.sh; answer real findings. CodeRabbit's blank-token note on #609 answered 2026-12-03 (installer-wide, out of scope).
+- tolkonepiu/best-of-mcp-servers: new entries must have `name` equal to `github_id`, no `homepage`, no URLs in description (`.github/scripts/project_check.py`).
+- punkpeye: bot posts a backlink notice on every new PR; the website must link to the Glama connector page and the PR body must name that page.
+- checkmcp.dev: audits only servers whose `tools/list` it can call; OAuth-only servers get "could not audit" unless you reply with a test token or expose tools/list without auth.
+- Langdock: lists only servers a Langdock customer asked for, and needs explicit permission to test.
 - GitHub notification mail goes to wilson@blocksurvey.io (GitHub primary), not the connected wilson@blocksurvey.org inbox; the gh API sweep is the reliable source.
 
 ## Re-check

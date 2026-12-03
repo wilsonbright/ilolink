@@ -31,7 +31,7 @@ mcpservers.org,https://mcpservers.org/submit,web form (free),submitted,,"""submi
 AllMCPs,https://allmcps.com/api/mcp,MCP tool submit_mcp_server,submitted,https://allmcps.com/mcp/ilolink,pending review; email confirmed status=ok,2026-12-01
 mcp.directory,https://mcp.directory/submit,web form,submitted,,POST /api/submit-server 200,2026-12-01
 MCP Collection,https://mcpcollection.com/submit,web form,submitted,,Submitted! reviewed by hand,2026-12-01
-checkmcp.dev,https://checkmcp.dev/submit,web form (free),submitted,,?submitted=1; ~7 day audit,2026-12-01
+checkmcp.dev,https://checkmcp.dev/submit,web form (free),needs_owner,,OAuth-only servers rejected (Clema/Sortance got 'could not audit'); needs test token or unauth tools/list,2026-12-03
 MCP Server Spot,https://mcpserverspot.com/submit,web form,submitted,,Submitted Successfully; added to directory,2026-12-01
 AgenticSkills,https://agenticskills.io/submit?type=mcp,web form,submitted,,POST /api/submissions 200,2026-12-01
 MCP Hunter,https://mcphunter.com/submit,web form,submitted,,201; listed within 24h if approved,2026-12-01
@@ -40,7 +40,7 @@ mcpserverhub.net,https://mcpserverhub.net/submit,web form,submitted,,POST /api/s
 mcpserver.cc,https://mcpserver.cc/submit,web form,submitted,,Submission received,2026-12-01
 AutropicAI,https://www.tryautropic.com/submit,web form,submitted,,201 Submitted!,2026-12-01
 GitHub MCP Registry,partnerships@github.com,email,submitted,,delivered; auto-reply [Request received],2026-12-01
-Langdock,support@langdock.com,email + logo,submitted,,delivered,2026-12-01
+Langdock,support@langdock.com,email + logo,needs_owner,,reply 12-01: needs a Langdock customer request + explicit permission to test,2026-12-03
 MCP Server Finder,info@mcpserverfinder.com,email,submitted,,delivered,2026-12-01
 Launch MCP,support@launchmcp.co,email,submitted,,delivered,2026-12-01
 PickAPlugin,hello@pickaplugin.com,email,submitted,,delivered (free queue; $19 fast track not used),2026-12-01
