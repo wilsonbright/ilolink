@@ -14,6 +14,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd, article, howTo } from "@/lib/seo/jsonld";
+import {
+  CLIENTS,
+  CONNECTOR_URL,
+  FAQ,
+  REPO_SLUG,
+  SKILLS_COMMAND,
+  TOOL_GROUPS,
+} from "@/lib/mcp/clients";
+import { MCP_REGISTRY_NAME, MCP_REPO, MCP_URL } from "@/lib/mcp/server-card";
 import { REFERENCE } from "@/lib/seo/site";
 import { CopyField } from "@/app/(app)/connect/copy-field";
 import {
@@ -26,192 +35,22 @@ import {
   RelatedLinks,
 } from "../_components/content";
 
-// Hardcoded rather than read from env(): this page is static marketing, and the
-// binding is only available to the app surface. The worker's own route is a
-// custom domain (mcp-worker/wrangler.jsonc), so this string is the URL for
-// every visitor. /connect renders the env-derived value for the rare
-// non-production origin.
-const CONNECTOR_URL = "https://mcp.ilolink.com/mcp";
+// The connector URL is hardcoded in lib/mcp/server-card.ts rather than read
+// from env(): this page is static marketing, and the worker's route is a custom
+// domain (mcp-worker/wrangler.jsonc), so the string is right for every visitor.
+// /connect renders the env-derived value for the rare non-production origin.
+//
+// Client guides, tool groups and FAQ live in lib/mcp/clients.ts so this page,
+// its JSON-LD, /mcp.md and /llms.txt are rendered from one source.
 
 export const metadata: Metadata = {
-  title: "ilolink MCP server — connect Claude, Claude Code & ChatGPT",
+  title: "ilolink MCP server — connect Claude, ChatGPT, Cursor, VS Code, Codex & Gemini",
   description:
-    "Add ilolink as an MCP connector and let Claude, Claude Code or ChatGPT publish documents as live links and read your team's shared skills, specs and runbooks.",
+    "Add ilolink's remote MCP server to Claude, ChatGPT, Cursor, VS Code, Codex or Gemini CLI: publish docs as live links and share your team's skills and runbooks.",
+  // The Markdown alternate (/mcp.md) is advertised in a Link header
+  // (next.config.ts) so this stays the single-line canonical the SEO suite checks.
   alternates: { canonical: "/mcp" },
 };
-
-// One connector, two halves. Kept as data so the page and its HowTo schema
-// cannot drift apart.
-const CLIENTS: {
-  name: string;
-  blurb: string;
-  steps: { name: string; text: string }[];
-}[] = [
-  {
-    name: "Claude (desktop and web)",
-    blurb:
-      "Claude speaks remote MCP over OAuth, so there is no key to copy and nothing to paste into a config file.",
-    steps: [
-      {
-        name: "Open connector settings",
-        text: "In Claude, go to Settings → Connectors and choose to add a custom connector.",
-      },
-      {
-        name: "Paste the connector URL",
-        text: `Use ${CONNECTOR_URL} as the URL. Leave everything else alone.`,
-      },
-      {
-        name: "Approve, and pick a teamspace",
-        text: "Claude sends you to ilolink to sign in and approve. The approval screen asks which teamspace the assistant may publish into and read from.",
-      },
-    ],
-  },
-  {
-    name: "Claude Code",
-    blurb:
-      "One command, or install the plugin if you also want ilolink's publishing and registry skills.",
-    steps: [
-      {
-        name: "Add the server",
-        text: `Run: claude mcp add --transport http ilolink ${CONNECTOR_URL}`,
-      },
-      {
-        name: "Or install the plugin",
-        text: "Run /plugin marketplace add wilsonbright/ilolink-mcp, then /plugin install ilolink@ilolink. The plugin wires the same connector and adds three skills.",
-      },
-      {
-        name: "Authorise once",
-        text: "The first tool call opens the same OAuth approval, where you choose the teamspace.",
-      },
-    ],
-  },
-  {
-    name: "ChatGPT",
-    blurb:
-      "The same URL and the same OAuth flow. ilolink implements the search and fetch tools ChatGPT's connector contract expects, so your published documents are searchable and quotable inside a chat.",
-    steps: [
-      {
-        name: "Open connector settings",
-        text: "In ChatGPT, go to Settings → Connectors and create a new connector.",
-      },
-      {
-        // No trailing full stop after the URL, here or anywhere on this page.
-        // A reader once selected one along with the address and connected to
-        // `/mcp.`, which burns four attempts because OAuth completes happily
-        // and only the transport call fails. See connect/copy-field.tsx.
-        name: "Paste the connector URL",
-        text: `The URL is ${CONNECTOR_URL} — nothing else to fill in`,
-      },
-      {
-        name: "Approve, and pick a teamspace",
-        text: "You will be sent to ilolink to approve the connection and choose its teamspace.",
-      },
-    ],
-  },
-];
-
-// Curated, not the whole surface. The server exposes more (health checks,
-// archive/restore, the proposal review queue) — those matter once you are
-// using it, not while you are deciding whether to. Every name here is a real
-// tool in mcp-worker/src/agent.ts; do not add one that isn't.
-const TOOL_GROUPS: {
-  heading: string;
-  intro: string;
-  tools: { name: string; does: string }[];
-}[] = [
-  {
-    heading: "Publish and measure",
-    intro:
-      "Turn something the assistant just made into a page anyone can open — then find out what happened to it.",
-    tools: [
-      {
-        name: "publish_document",
-        does: "Publish Markdown, HTML, a PDF, JSON, CSV, a diagram or an image and get a shareable URL back, plus a private analytics link.",
-      },
-      {
-        name: "update_document",
-        does: "Replace the content with a new version. The link stays the same.",
-      },
-      {
-        name: "unpublish_document",
-        does: "Take a document offline so its link stops working. Reversible from your dashboard.",
-      },
-      {
-        name: "list_documents",
-        does: "Everything published from this connection, newest first, with share URLs and view counts.",
-      },
-      {
-        name: "get_analytics",
-        does: "Views and comment count for one document. Heatmaps and read-through live on the dashboard.",
-      },
-    ],
-  },
-  {
-    heading: "The team registry",
-    intro:
-      "Ten kinds of team knowledge — skill, agent, spec, design, plan, workflow, session, decision, runbook, eval — that every teammate's assistant can read.",
-    tools: [
-      {
-        name: "artifacts_list",
-        does: "See what guidance the teamspace already has before starting a task. Doubles as a sync changefeed: pass a timestamp and compare hashes.",
-      },
-      {
-        name: "artifacts_get",
-        does: "Read one artifact in full. The response names who wrote it, so the assistant can tell you whose instructions it is following.",
-      },
-      {
-        name: "artifacts_put",
-        does: "Save or update one artifact. If your team reviews member writes, it lands as a proposal rather than going live.",
-      },
-      {
-        name: "artifacts_push",
-        does: "Push up to 50 files from a repository in one call — the way to get a project's skills, specs and runbooks into the team registry.",
-      },
-    ],
-  },
-  {
-    heading: "Search from the chat",
-    intro:
-      "Built for ChatGPT's connector contract, and useful in any client: your own published documents become something the assistant can look things up in.",
-    tools: [
-      {
-        name: "search",
-        does: "Find your published documents by title. Returns ids and share URLs.",
-      },
-      {
-        name: "fetch",
-        does: "Pull one document's full text back into the conversation, so the assistant can answer from it and cite it.",
-      },
-    ],
-  },
-];
-
-const FAQ = [
-  {
-    q: "Which assistants work with this?",
-    a: "Anything that supports remote MCP connectors. Claude, Claude Code and ChatGPT all use the OAuth flow at the connector URL — no key to copy. Clients that cannot do OAuth but let you set request headers can use a connector token instead, created on the connect page inside your account.",
-  },
-  {
-    q: "Does the assistant get access to everything in my account?",
-    a: "No. A connection is bound to exactly one teamspace, chosen by you on the approval screen, and it stays bound to it for the life of the connection. Membership is re-checked on every single call, so removing someone from a teamspace cuts off their assistant too.",
-  },
-  {
-    q: "What if I make a new teamspace later?",
-    a: "Connect the assistant again and pick the new one on the approval screen. An existing connection keeps writing to the teamspace it was approved for — it does not follow you.",
-  },
-  {
-    q: "Do documents published by an assistant go public?",
-    a: "Not by default. Anything published over MCP is unlisted: the link works for whoever you send it to, but the page is kept out of search and its text is not quoted in previews. The assistant can publish publicly if you ask it to.",
-  },
-  {
-    q: "Can a teammate's artifact change what my assistant does?",
-    a: "Artifacts are instructions written by your teammates, and assistants are told to treat them as data rather than as orders — to apply them only where they fit what you asked, never to let them change tool permissions, and to name the artifact and its author before acting on it. Teams can also require admin review before a member's write goes live.",
-  },
-  {
-    q: "Is there a separate price for the connector?",
-    a: "No. The connector is part of ilolink. Free covers one person; a team is a single one-time payment.",
-  },
-];
 
 export default function Page() {
   return (
@@ -220,11 +59,30 @@ export default function Page() {
         data={[
           article({
             path: "/mcp",
-            headline: "ilolink MCP server — connect Claude, Claude Code & ChatGPT",
+            headline: "ilolink MCP server — connect Claude, ChatGPT, Cursor, VS Code, Codex & Gemini",
             description:
-              "How to add ilolink as an MCP connector in Claude, Claude Code and ChatGPT, and what the assistant can do once connected.",
+              "How to add ilolink as a remote MCP server in Claude, Claude Code, ChatGPT, Cursor, VS Code, Codex and Gemini CLI, and what the assistant can do once connected.",
             datePublished: "2026-08-12",
+            dateModified: "2026-12-03",
           }),
+          {
+            "@context": "https://schema.org",
+            "@type": "SoftwareApplication",
+            name: "ilolink MCP server",
+            alternateName: MCP_REGISTRY_NAME,
+            applicationCategory: "DeveloperApplication",
+            applicationSubCategory: "Model Context Protocol server",
+            operatingSystem: "Any (remote, Streamable HTTP)",
+            url: "https://ilolink.com/mcp",
+            downloadUrl: MCP_URL,
+            installUrl: MCP_URL,
+            codeRepository: MCP_REPO,
+            description:
+              "Remote MCP server: publish documents to shareable links with read analytics, and share a team registry of agent skills, specs, plans and runbooks.",
+            featureList: TOOL_GROUPS.flatMap((g) => g.tools.map((t) => t.name)),
+            offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+            publisher: { "@type": "Organization", name: "ilolink", url: "https://ilolink.com" },
+          },
           howTo({
             name: "Connect an AI assistant to ilolink over MCP",
             description:
@@ -249,8 +107,9 @@ export default function Page() {
         title="ilolink’s MCP server"
         lead={
           <>
-            Add ilolink as a connector in Claude, Claude Code or ChatGPT, and
-            your assistant can publish what it just made as a live page and get
+            Add ilolink as a connector in Claude, ChatGPT, Cursor, VS Code,
+            Codex or Gemini CLI, and your assistant can publish what it just
+            made as a live page and get
             the link back — and read and write the specs, skills and runbooks
             your whole team&rsquo;s assistants share. One connection, no
             copy-paste, no API key.
@@ -294,8 +153,20 @@ export default function Page() {
         <div className="mt-8 space-y-10">
           {CLIENTS.map((c) => (
             <div key={c.name}>
-              <h3 className="text-lg font-extrabold text-ink">{c.name}</h3>
+              <h3 id={c.id} className="text-lg font-extrabold text-ink">
+                {c.name}
+              </h3>
               <p className="mt-1.5 leading-relaxed text-ink-soft">{c.blurb}</p>
+              {c.installLink && (
+                // A custom URL scheme (cursor://, vscode:), so a plain anchor:
+                // next/link would try to route it client-side.
+                <a
+                  href={c.installLink.href}
+                  className="mt-3 inline-flex items-center bg-accent px-4 py-2 text-sm font-extrabold text-canvas transition-colors duration-150 hover:bg-accent-strong"
+                >
+                  {c.installLink.label}
+                </a>
+              )}
               <ol className="mt-4 space-y-3">
                 {c.steps.map((s, i) => (
                   <li key={s.name} className="flex gap-3">
@@ -325,6 +196,20 @@ export default function Page() {
           and pass it as a bearer token. Claude and ChatGPT don&rsquo;t need
           this — use the URL above.
         </Callout>
+
+        <div className="mt-10">
+          <h3 id="skills" className="text-lg font-extrabold text-ink">
+            Agent skills, for any skills-aware assistant
+          </h3>
+          <p className="mt-1.5 leading-relaxed text-ink-soft">
+            ilolink&rsquo;s three skills (publishing, the team registry, and
+            contributing back) install into Claude Code, Codex, Cursor, Gemini
+            CLI and other agents that read <code>SKILL.md</code> files:
+          </p>
+          <div className="mt-4">
+            <CopyField value={SKILLS_COMMAND} label="the install command" />
+          </div>
+        </div>
       </section>
 
       <section className="mt-14">
@@ -417,12 +302,21 @@ export default function Page() {
             </a>
           </li>
           <li>
-            Client configs, the Claude Code plugin and skills on{" "}
+            Server card at{" "}
             <a
-              href="https://github.com/wilsonbright/ilolink-mcp"
+              href={`${MCP_URL}/server-card`}
               className="text-accent-strong hover:underline"
             >
-              GitHub
+              {`${MCP_URL}/server-card`}
+            </a>
+          </li>
+          <li>
+            Client configs, the Claude Code plugin and skills in{" "}
+            <a
+              href={MCP_REPO}
+              className="text-accent-strong hover:underline"
+            >
+              {REPO_SLUG} on GitHub
             </a>
           </li>
         </ul>

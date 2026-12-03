@@ -18,15 +18,25 @@ import { authorizeHandler } from "./authorize";
 import { isMcpPath, isCanonicalMcpPath } from "./canonical-path";
 import { resolveApiToken, touchApiToken, PAT_PREFIX } from "../../lib/mcp/api-tokens";
 import { verifyPayload } from "../../lib/crypto/hmac";
+import { isAnonymousDiscovery } from "./discovery-gate";
+import {
+  anonymousMethodNotAllowed,
+  handleAnonymousDiscovery,
+  handleServerCard,
+  withSessionUpgrade,
+} from "./discovery";
 
 export { IlolinkMCP };
 
 // The MCP transport handler (Streamable HTTP). Reused by both paths. Wrapped in
 // a plain { fetch } so it satisfies the provider's ExportedHandlerWithFetch.
 const mcpHandler = IlolinkMCP.serve("/mcp");
+// Every signed-in request (OAuth or connector token) passes through the
+// session upgrade, so a client that discovered the server anonymously and then
+// signed in mid-session gets a session minted for it. See ./discovery.ts.
 const apiHandler = {
   fetch: (req: Request, env: Env, ctx: ExecutionContext) =>
-    mcpHandler.fetch(req, env, ctx),
+    withSessionUpgrade(mcpHandler, req, env, ctx),
 };
 
 // Extracted so getOAuthApi() below can read/revoke grants from the SAME store
@@ -200,6 +210,12 @@ export default {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     let url = new URL(request.url);
 
+    // SEP-2127 server card at <mcp-url>/server-card. Public metadata, so it is
+    // answered before any auth or path canonicalisation.
+    if (url.pathname === "/mcp/server-card") {
+      return handleServerCard(request);
+    }
+
     // Accept the connector URL however it was pasted. A trailing full stop
     // copied off our own /connect page cost a real user four failed attempts:
     // the OAuth flow completed, the assistant said "connected", and only the
@@ -218,6 +234,27 @@ export default {
       return rpcError(
         "This ilolink connector URL has been retired. Reconnect ilolink from your assistant's connector settings, or create a new connector token at ilolink.com/connect.",
       );
+    }
+
+    // Anonymous discovery: initialize, ping and tools/list answer without a
+    // token so directories, scorers and lazy-auth clients can see the server.
+    // Anything else falls through to the provider's 401, which starts sign-in.
+    // See ./discovery-gate.ts.
+    if (url.pathname === "/mcp" && !request.headers.get("authorization")) {
+      if (request.method === "GET" || request.method === "DELETE") {
+        return anonymousMethodNotAllowed();
+      }
+      if (request.method === "POST") {
+        let body: unknown = null;
+        try {
+          body = await request.clone().json();
+        } catch {
+          body = null;
+        }
+        if (isAnonymousDiscovery(body)) {
+          return handleAnonymousDiscovery(request, env, ctx);
+        }
+      }
     }
 
     // Personal access token path. Checked BEFORE the OAuth provider, because
@@ -243,7 +280,7 @@ export default {
         origin: "pat",
         client: resolved.name ?? "pat",
       };
-      return mcpHandler.fetch(request, env, ctx);
+      return apiHandler.fetch(request, env, ctx);
     }
 
     // Connection management (app-signed): list/revoke this user's OAuth grants,

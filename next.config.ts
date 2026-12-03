@@ -42,6 +42,20 @@ const EMBED_FRAME_HEADERS = [
   { key: "Cache-Control", value: "private, no-store" },
 ];
 
+// Agent discovery (RFC 8288 Link headers, RFC 9727 api-catalog). Points
+// crawlers and agents at the machine-readable versions of the site and the
+// MCP server. See lib/mcp/server-card.ts and lib/mcp/llms.ts.
+const DISCOVERY_LINKS = [
+  '</llms.txt>; rel="describedby"; type="text/markdown"',
+  '</.well-known/api-catalog>; rel="api-catalog"',
+  '</.well-known/ai-catalog.json>; rel="describedby"; type="application/ai-catalog+json"',
+  '</mcp>; rel="service-doc"',
+].join(", ");
+
+// Markdown for agents: the same URL answers `Accept: text/markdown` with
+// Markdown. Browsers never send that type, so they keep getting HTML.
+const WANTS_MARKDOWN = [{ type: "header" as const, key: "accept", value: ".*text/markdown.*" }];
+
 const nextConfig: NextConfig = {
   // Required by @opennextjs/cloudflare: produces .next/standalone for the adapter.
   output: "standalone",
@@ -62,11 +76,31 @@ const nextConfig: NextConfig = {
         source: "/w/:path*",
         headers: [{ key: "Cache-Control", value: "private, no-store" }],
       },
+
+      {
+        source: "/",
+        headers: [
+          { key: "Link", value: DISCOVERY_LINKS },
+          { key: "Vary", value: "Accept" },
+        ],
+      },
+
+      {
+        source: "/mcp",
+        headers: [
+          { key: "Link", value: `${DISCOVERY_LINKS}, </mcp.md>; rel="alternate"; type="text/markdown"` },
+          { key: "Vary", value: "Accept" },
+        ],
+      },
     ];
   },
   async rewrites() {
     return {
       beforeFiles: [
+        // Markdown for agents (see WANTS_MARKDOWN above).
+        { source: "/", has: WANTS_MARKDOWN, destination: "/llms.txt" },
+        { source: "/mcp", has: WANTS_MARKDOWN, destination: "/mcp.md" },
+
         { source: "/tracker.js", destination: `${CONTENT}/tracker.js` },
         { source: "/widget.js", destination: `${CONTENT}/widget.js` },
         { source: "/_collect", destination: `${CONTENT}/_collect` },
