@@ -76,3 +76,24 @@ AIMCP,,paid only,skipped,,paid only $9.90,2026-12-01
 MCPfinder,,paid only,skipped,,paid only $10,2026-12-01
 Claude Market,,paid only,skipped,,paid only $29,2026-12-01
 AI Agents List,,paid only,skipped,,paid only $29,2026-12-01
+skills.sh,https://skills.sh,install telemetry (npx skills add),live,https://skills.sh/wilsonbright/ilolink-mcp,all three skills listed after one install,2026-12-03
+SkillMD.ai,https://skillmd.ai/submit/,web form (account auto-created),live,https://skillmd.ai/workspace/skill/ilolink-publish/,"ilolink-publish: ""Published successfully!""; login mailed to mcp@go.ilolink.com",2026-12-03
+llmstxt.site,https://llmstxt.site/submit,web form,submitted,,POST 200 then /thankyou; manual review,2026-12-03
+agentskill.sh,https://agentskill.sh/submit,web form (owner/repo),retry,,their API returned 524 after 125 s and search 500,2026-12-03
+SkillsMP,https://skillsmp.com,GitHub crawl,submitted,,no submission exists; crawls public SKILL.md files; not verified (Cloudflare wall),2026-12-03
+claudemarketplaces.com,https://claudemarketplaces.com/submit,needs owner,needs_owner,,GitHub sign-in; a person must submit; largest community directory,2026-12-03
+ClawHub (OpenClaw),https://clawhub.ai/skills/publish,needs owner,needs_owner,,GitHub sign-in or clawhub CLI,2026-12-03
+Skills Directory,https://app.skillsdirectory.com/submit,needs owner,needs_owner,,Google sign-in,2026-12-03
+Tessl registry,https://tessl.io/registry/skills/submit,needs owner,needs_owner,,login,2026-12-03
+Agensi,https://www.agensi.io/dashboard/submit,needs owner,needs_owner,,sign-in; zip upload,2026-12-03
+directory.llmstxt.cloud,https://directory.llmstxt.cloud/submit,needs owner,needs_owner,,free Standard plan; Turnstile captcha,2026-12-03
+Anthropic plugin directory,https://claude.ai/directory/manage,needs owner,needs_owner,,plugin bundle; pair with the connector; sheet in launch/portal-sheets.md,2026-12-03
+ChatGPT/Codex plugin directory,https://platform.openai.com/plugins,needs owner,needs_owner,,identity verification first; sheet in launch/portal-sheets.md,2026-12-03
+Cursor marketplace,https://cursor.com/marketplace,needs owner,needs_owner,,no public form; contact the team,2026-12-03
+Gemini CLI extensions gallery,https://geminicli.com/extensions/browse/,GitHub crawl,submitted,,topic and manifest in place; not listed yet (crawl lag),2026-12-03
+BuildWithClaude,https://buildwithclaude.com/contribute,PR,todo,,PR to davepoon/buildwithclaude; awaiting user OK,2026-12-03
+aitmpl.com,https://www.aitmpl.com,PR,todo,,PR to davila7/claude-code-templates; awaiting user OK,2026-12-03
+Awesome skill and plugin lists,,PR,todo,,"most set floors (10-100 stars, 14 days, not SaaS); repo is 2 days old with 0 stars; revisit 2026-12-15",2026-12-03
+skiln.co,https://skiln.co/submit,paid only,skipped,,paid only $29-$149,2026-12-03
+pluginmarketplace.ai,https://pluginmarketplace.ai/submit,paid only,skipped,,paid only $250,2026-12-03
+claude-plugins.dev,https://claude-plugins.dev,site down,broken,,deployment paused,2026-12-03

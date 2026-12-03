@@ -5,6 +5,25 @@ date, what was asked, what was done, files touched.
 
 ---
 
+## 2026-12-03 — GTM for agents: skills and plugin ecosystem sweep, launch drafts, skill update
+
+- Asked (via /plan, approved): a GTM for launching ilolink to agents, every listing place, update the skill, deeply.
+- Phase A: `ilolink-contribute` and `ilolink-skill-registry` reworded to offer before filing (matches
+  the server instructions); all three skills in /.well-known/agent-skills; `.cursor-plugin/plugin.json`;
+  public repo v1.0.2; site redeployed (232c74f5). 482 tests and typecheck pass.
+- Phase B: 56 venues classified. Done with proof: skills.sh (live after one `npx skills add`),
+  SkillMD.ai ("Published successfully!"), llmstxt.site (thank-you page). agentskill.sh errored (524/500),
+  retry. Eight free sign-in venues and three portals go to the owner. Awesome-list PRs held: most
+  set star/age floors or exclude hosted products, and the repo is two days old with no stars.
+  Agent registries and tool hubs recorded as not applicable. Ran serially (no subagent tool in session);
+  Chinese-language skill stores not opened.
+- Phase C: listing/GTM-AGENTS.md (position, tiers, dated sequence, metrics, footer-link proposal),
+  listing/launch/{message-map,portal-sheets,posts}.md, 21 tracker rows, HANDOFF additions.
+- Phase D (global skill, at the user's request): references/agent-gtm.md, references/skills-and-plugins.md,
+  data/agent-venues.csv, SKILL.md steps 5a/5b and triggers, audit script section 5, directories.md
+  follow-ups, cross-links from the startup and AI listing skills. Audit smoke-tested on Sortance and Clema.
+- Files: skills/*/SKILL.md, scripts/gen-agent-skills.mjs, lib/mcp/agent-skills.generated.ts, listing/*.
+
 ## 2026-12-03 — Agent discovery build: anonymous tool list, server card, llms.txt, install links
 
 - Asked: reword server instructions, show the tool list without sign-in, build gaps 5–8.
